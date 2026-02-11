@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - Membership Manager{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'index.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Total Spending Section -->
+    <section class="spending-section">
+        <div class="spending-card">
+            <h2>Total Monthly Spending</h2>
+            <p class="amount" id="monthly-total">₹{{ monthly_total|floatformat:2 }}</p>
+        </div>
+        <div class="spending-card">
+            <h2>Total Yearly Spending</h2>
+            <p class="amount" id="yearly-total">₹{{ yearly_total|floatformat:2 }}</p>
+        </div>
+        <div class="spending-card">
+            <h2>Active Subscriptions</h2>
+            <p class="amount" id="total-subscriptions">{{ subscriptions.count }}</p>
+        </div>
+    </section>
+
+    <!-- Memberships Grid Section -->
+    <section class="memberships-section">
+        <div class="section-header">
+            <h2>My Subscriptions</h2>
+        </div>
+        
+        <div class="memberships-grid" id="memberships-grid">
+            <!-- Add New Subscription Card -->
+            <div class="membership-card add-card" id="add-card">
+                <div class="add-icon">+</div>
+                <p>Add Subscription</p>
+            </div>
+
+            <!-- Subscription cards -->
+            {% for sub in subscriptions %}
+            <div class="membership-card">
+                <div class="card-header">
+                    <h3>{{ sub.app_name }}</h3>
+                    <form method="POST" action="{% url 'delete_subscription' sub.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn" onclick="return confirm('Delete this subscription?')">×</button>
+                    </form>
+                </div>
+                <div class="card-body">
+                    <p class="price">
+                        ₹{{ sub.price }}/
+                        <span>{% if sub.billing_cycle == 'monthly' %}month{% else %}year{% endif %}</span>
+                    </p>
+                    <p class="email">📧 {{ sub.email }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<!-- Add/Edit Subscription Modal -->
+<div class="modal" id="subscription-modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-modal">&times;</span>
+        <h2 id="modal-title">Add New Subscription</h2>
+        
+        <form id="subscription-form" method="POST" action="{% url 'add_subscription' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="app-name">App/Service Name</label>
+                <input type="text" id="app-name" name="app_name" placeholder="e.g., Netflix, Spotify" required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" id="price" name="price" step="0.01" placeholder="0.00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="billing-cycle">Billing Cycle</label>
+                <select id="billing-cycle" name="billing_cycle" required>
+                    <option value="monthly">Monthly</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="end-date">Renewal/End Date</label>
+                <input type="date" id="end-date" name="end_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email for Reminders</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Save Subscription</button>
+                <button type="button" class="btn-cancel" id="cancel-btn">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// DOM Elements
+const modal = document.getElementById('subscription-modal');
+const addCard = document.getElementById('add-card');
+const closeModal = document.getElementById('close-modal');
+const cancelBtn = document.getElementById('cancel-btn');
+const form = document.getElementById('subscription-form');
+
+// Open modal
+addCard.addEventListener('click', () => {
+    modal.style.display = 'flex';
+    form.reset();
+});
+
+// Close modal
+closeModal.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+cancelBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

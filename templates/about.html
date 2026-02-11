@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us - Membership Manager{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'about.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>About Membership Manager</h1>
+            <p>Simplifying subscription management for businesses worldwide</p>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <div class="content-wrapper">
+            <h2>Our Mission</h2>
+            <p>We empower businesses to effortlessly manage their memberships and subscriptions, providing powerful tools that save time and increase revenue. Our platform is designed to help you focus on what matters most - growing your community.</p>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="content-wrapper">
+            <h2>Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Easy Management</h3>
+                    <p>Manage all your memberships and subscriptions from one intuitive dashboard.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Secure Payments</h3>
+                    <p>Process payments securely with our integrated payment gateway solutions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Analytics & Reports</h3>
+                    <p>Get detailed insights into your membership growth and revenue trends.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Automated Reminders</h3>
+                    <p>Automatically send renewal reminders and manage subscription cycles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Member Portal</h3>
+                    <p>Give your members a personalized portal to manage their subscriptions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Data Security</h3>
+                    <p>Bank-level encryption to keep your data and your members' information safe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="content-wrapper">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>10,000+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3>500K+</h3>
+                    <p>Memberships Managed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>99.9%</h3>
+                    <p>Uptime</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="content-wrapper">
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h4>Innovation</h4>
+                    <p>We continuously evolve our platform with cutting-edge features.</p>
+                </div>
+                <div class="value-card">
+                    <h4>Reliability</h4>
+                    <p>Our platform is built for stability and consistent performance.</p>
+                </div>
+                <div class="value-card">
+                    <h4>Customer First</h4>
+                    <p>Your success is our priority. We're here to support you every step.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
