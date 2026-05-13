@@ -3,7 +3,7 @@
 }
 
 .contact-hero {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #547A95;
     color: white;
     padding: 4rem 2rem;
     text-align: center;
@@ -84,7 +84,7 @@
 .submit-btn {
     width: 100%;
     padding: 1rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background:#547A95;
     color: white;
     border: none;
     border-radius: 5px;

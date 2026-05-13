@@ -6,7 +6,7 @@ body {
 }
 
 .login-container {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #547A95;
     min-height: calc(100vh - 60px);
     width: 100%;
     display: flex;
@@ -90,7 +90,7 @@ body {
 .login-box button.login-btn {
     width: 100%;
     padding: 0.75rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background:  #547A95;
     color: white;
     border: none;
     border-radius: 5px;
@@ -102,7 +102,7 @@ body {
 
 .login-box button.login-btn:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+    background:  #547A95;
 }
 
 .signup-link {

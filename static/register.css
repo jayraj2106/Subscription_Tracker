@@ -4,7 +4,7 @@ body {
 }
 
 .signup-container {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #547A95;
     min-height: calc(100vh - 60px);
     width: 100%;
     display: flex;
@@ -95,7 +95,7 @@ body {
 .signup-btn {
     width: 100%;
     padding: 0.9rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #547A95;
     color: white;
     border: none;
     border-radius: 6px;
